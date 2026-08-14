@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Segurança Digital - Melhor Idade</title>
+    <style>
+        /* ==========================================================================
+           CONFIGURAÇÃO GLOBAL E DESIGN ACESSÍVEL
+           ========================================================================== */
+        :root {
+            /* Cores de Alto Contraste */
+            --cor-fundo: #F8FAFC;
+            --cor-texto: #0F172A;
+            --cor-primaria: #0A369D;
+            --cor-primaria-hover: #062366;
+            --cor-secundaria: #0284C7;
+            --cor-destaque: #D97706;
+            
+            /* Status e Alertas */
+            --cor-alerta-fundo: #FEF2F2;
+            --cor-alerta-borda: #DC2626;
+            --cor-alerta-texto: #991B1B;
+            
+            --cor-sucesso-fundo: #F0FDF4;
+            --cor-sucesso-borda: #16A34A;
+            --cor-sucesso-texto: #14532D;
+
+            --cor-card-fundo: #FFFFFF;
+
+            /* Tipografia Ampliada para Leitura Confortável */
+            --fonte-familia: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            --tamanho-base: 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--fonte-familia);
+            font-size: var(--tamanho-base);
+            line-height: 1.6;
+            color: var(--cor-texto);
+            background-color: var(--cor-fundo);
+            padding-bottom: 50px;
+        }
+
+        /* Foco Visível Reforçado para Navegação por Teclado */
+        :focus-visible {
+            outline: 5px solid var(--cor-destaque) !important;
+            outline-offset: 4px !important;
+        }
+
+        /* ==========================================================================
+           1. SEÇÃO INICIAL COM BANNER E BOTÃO DE EMERGÊNCIA
+           ========================================================================== */
+        .hero-banner {
+            background: linear-gradient(135deg, #0A369D 0%, #0284C7 100%);
+            color: #FFFFFF;
+            padding: 3rem 1.5rem;
+            text-align: center;
+            border-bottom: 6px solid var(--cor-destaque);
+        }
+
+        .hero-conteudo {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .hero-titulo {
+            font-size: 2.5rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .hero-subtitulo {
+            font-size: 1.35rem;
+            margin-bottom: 2rem;
+            color: #E2E8F0;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Botão de Emergência em Destaque Absoluto */
+        .btn-ajuda-emergencia {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            background-color: var(--cor-alerta-borda);
+            color: #FFFFFF;
+            font-size: 1.4rem;
+            font-weight: bold;
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.4);
+            border: 3px solid #FFFFFF;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .btn-ajuda-emergencia:hover {
+            background-color: #B91C1C;
+            transform: scale(1.03);
+        }
+
+        /* Menu de Atalhos Rápidos Sticky */
+        .nav-atalhos {
+            background-color: #FFFFFF;
+            padding: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #E2E8F0;
+        }
+
+        .nav-lista {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            list-style: none;
+            flex-wrap: wrap;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .nav-item a {
+            display: inline-block;
+            background-color: #F1F5F9;
+            color: var(--cor-primaria);
+            text-decoration: none;
+            padding: 0.6rem 1rem;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1rem;
+            border: 2px solid var(--cor-primaria);
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .nav-item a:hover {
+            background-color: var(--cor-primaria);
+            color: #FFFFFF;
+        }
+
+        /* ==========================================================================
+           CONTAINER E ESTRUTURA DAS SEÇÕES
+           ========================================================================== */
+        .container {
+            max-width: 950px;
+            margin: 2.5rem auto;
+            padding: 0 1.2rem;
+        }
+
+        .secao {
+            background-color: var(--cor-card-fundo);
+            border-radius: 16px;
+            padding: 2.2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid #CBD5E1;
+        }
+
+        .titulo-secao {
+            font-size: 1.8rem;
+            color: var(--cor-primaria);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-bottom: 3px solid #E2E8F0;
+            padding-bottom: 0.75rem;
+        }
+
+        /* ==========================================================================
+           2. SEÇÃO: DICAS IMPORTANTES DE SEGURANÇA
+           ========================================================================== */
+        .dica-card {
+            border: 2px solid #CBD5E1;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            background-color: #FFFFFF;
+        }
+
+        .dica-card details summary {
+            padding: 1.25rem 1.5rem;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--cor-primaria);
+            cursor: pointer;
+            background-color: #F8FAFC;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dica-card details summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .dica-card details summary::after {
+            content: "➕ Abrir dica";
+            font-size: 0.95rem;
+            background-color: var(--cor-secundaria);
+            color: #FFFFFF;
+            padding: 0.4rem 0.9rem;
+            border-radius: 20px;
+            font-weight: normal;
+        }
+
+        .dica-card details[open] summary::after {
+            content: "➖ Fechar dica";
+            background-color: #64748B;
+        }
+
+        .dica-card details[open] summary {
+            background-color: #E0F2FE;
+            border-bottom: 2px solid #CBD5E1;
+        }
+
+        .dica-conteudo {
+            padding: 1.5rem;
+            font-size: 1.15rem;
+        }
+
+        .dica-conteudo ul {
+            margin-left: 1.5rem;
+            margin-top: 0.75rem;
+        }
+
+        .dica-conteudo li {
+            margin-bottom: 0.5rem;
+        }
+
+        .regra-ouro {
+            background-color: #FEF3C7;
+            border-left: 6px solid var(--cor-destaque);
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 4px;
+            font-weight: bold;
+            color: #78350F;
+        }
+
+        /* ==========================================================================
+           3. SEÇÃO: COMO IDENTIFICAR GOLPES NO DIA A DIA
+           ========================================================================== */
+        .exemplo-golpe-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .card-sinal {
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 2px solid;
+        }
+
+        .card-sinal.perigo {
+            background-color: var(--cor-alerta-fundo);
+            border-color: var(--cor-alerta-borda);
+        }
+
+        .card-sinal.seguro {
+            background-color: var(--cor-sucesso-fundo);
+            border-color: var(--cor-sucesso-borda);
+        }
+
+        .sinal-titulo {
+            font-size: 1.3rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .sinal-titulo.perigo { color: var(--cor-alerta-texto); }
+        .sinal-titulo.seguro { color: var(--cor-sucesso-texto); }
+
+        .balao-mensagem {
+            background-color: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            padding: 1rem;
+            border-radius: 8px;
+            font-style: italic;
+            margin-top: 0.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        /* ==========================================================================
+           4. SEÇÃO: DIREITOS E GARANTIAS NA INTERNET
+           ========================================================================== */
+        .direitos-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .direito-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            background-color: #F1F5F9;
+            padding: 1.25rem;
+            border-radius: 12px;
+            border-left: 6px solid var(--cor-primaria);
+        }
+
+        .direito-icone {
+            font-size: 2rem;
+            line-height: 1;
+        }
+
+        .direito-texto h3 {
+            font-size: 1.25rem;
+            color: var(--cor-primaria);
+            margin-bottom: 0.3rem;
+        }
+
+        /* ==========================================================================
+           5. CHECKLIST E GLOSSÁRIO
+           ========================================================================== */
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid #E2E8F0;
+            cursor: pointer;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 26px;
+            height: 26px;
+            accent-color: var(--cor-sucesso-borda);
+            cursor: pointer;
+            margin-top: 3px;
+        }
+
+        .glossario-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .glossario-card {
+            background-color: #F1F5F9;
+            padding: 1.25rem;
+            border-radius: 8px;
+            border-left: 5px solid var(--cor-secundaria);
+        }
+
+        .glossario-termo {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--cor-primaria);
+            margin-bottom: 0.4rem;
+        }
+
+        /* ==========================================================================
+           6. SEÇÃO DE EMERGÊNCIA / BOTOES DE LIGAÇÃO
+           ========================================================================== */
+        .contatos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .botao-ligar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            background-color: var(--cor-primaria);
+            color: #FFFFFF;
+            text-decoration: none;
+            padding: 1.2rem 1.5rem;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .botao-ligar.policia { background-color: var(--cor-alerta-borda); }
+        .botao-ligar.procon { background-color: var(--cor-destaque); }
+
+        .botao-ligar:hover { opacity: 0.9; }
+
+        /* ==========================================================================
+           RODAPÉ
+           ========================================================================== */
+        .rodape {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            color: #64748B;
+            font-size: 1.1rem;
+            border-top: 2px solid #E2E8F0;
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        /* ADAPTABILIDADE PARA TELAS MENORES (CELULARES) */
+        @media (max-width: 768px) {
+            :root {
+                --tamanho-base: 18px;
+            }
+
+            .hero-titulo {
+                font-size: 1.9rem;
+            }
+
+            .exemplo-golpe-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dica-card details summary {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+
+            .dica-card details summary::after {
+                align-self: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. SEÇÃO INICIAL COM BANNER E AJUDA EM DESTAQUE -->
+    <header class="hero-banner">
+        <div class="hero-conteudo">
+            <span class="hero-badge">🛡️ Portal de Proteção Digital</span>
+            <h1 class="hero-titulo">Segurança na Internet para a Melhor Idade</h1>
+            <p class="hero-subtitulo">Aprenda a navegar, usar o WhatsApp e fazer pagamentos no celular de forma simples, calma e 100% segura.</p>
+            
+            <!-- Botão de Ajuda de Emergência -->
+            <a href="#emergencia" class="btn-ajuda-emergencia" aria-label="Ir direto para telefones de ajuda em caso de golpe">
+                <span>🚨</span> Preciso de Ajuda / Caí em um Golpe
+            </a>
+        </div>
+    </header>
+
+    <!-- MENU DE NAVEGAÇÃO RÁPIDA -->
+    <nav class="nav-atalhos" aria-label="Navegação rápida pelas seções do guia">
+        <ul class="nav-lista">
+            <li class="nav-item"><a href="#dicas">💡 Dicas de Segurança</a></li>
+            <li class="nav-item"><a href="#identificar-golpes">🔍 Como Identificar Golpes</a></li>
+            <li class="nav-item"><a href="#direitos">⚖️ Seus Direitos</a></li>
+            <li class="nav-item"><a href="#checklist">✅ Checklist</a></li>
+            <li class="nav-item"><a href="#glossario">📖 Glossário</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+
+        <!-- 2. SEÇÃO: DICAS IMPORTANTES DE SEGURANÇA DIGITAL -->
+        <section id="dicas" class="secao" aria-labelledby="titulo-dicas">
+            <h2 id="titulo-dicas" class="titulo-secao">💡 Dicas Importantes de Segurança</h2>
+            
+            <!-- DICA 1: WHATSAPP -->
+            <article class="dica-card">
+                <details open>
+                    <summary>1. WhatsApp: Golpe do "Falso Parente" pedindo dinheiro</summary>
+                    <div class="dica-conteudo">
+                        <p><strong>Como o golpe é feito:</strong> Um desconhecido coloca a foto do seu filho, neto ou amigo e manda mensagem dizendo que trocou de número e precisa de um Pix urgente para pagar um imprevisto.</p>
+                        
+                        <p><strong>O que fazer para se proteger:</strong></p>
+                        <ul>
+                            <li><strong>Jamais faça a transferência na hora.</strong></li>
+                            <li>Ligue para o <em>número antigo</em> da pessoa e confirme se ela realmente trocou de chip.</li>
+                            <li>Faça uma pergunta pessoal que só o seu parente saberia responder.</li>
+                        </ul>
+
+                        <div class="regra-ouro">
+                            📌 <strong>Regra de Ouro:</strong> Pediu dinheiro urgente por mensagem? Desconfie na hora e ligue para confirmar!
+                        </div>
+                    </div>
+                </details>
+            </article>
+
+            <!-- DICA 2: SENHAS -->
+            <article class="dica-card">
+                <details>
+                    <summary>2. Criando Senhas Fortes e Fáceis de Lembrar</summary>
+                    <div class="dica-conteudo">
+                        <p>Evite usar datas de aniversário, "123456" ou o próprio nome. Essas senhas são descobertas muito facilmente por criminosos.</p>
+                        
+                        <p><strong>Como criar uma boa senha:</strong></p>
+                        <p>Combine 3 palavras simples da sua rotina e adicione um número. Exemplo:</p>
+                        <p><strong style="color: var(--cor-sucesso-borda); font-size: 1.3rem;">BoloComCafe2024!</strong></p>
+                        
+                        <ul>
+                            <li>Guarde suas senhas em um caderno em sua casa, em local discreto.</li>
+                            <li><strong>Nunca</strong> guarde senhas anotadas junto ao cartão de banco ou no celular.</li>
+                        </ul>
+                    </div>
+                </details>
+            </article>
+
+            <!-- DICA 3: FALSO GERENTE -->
+            <article class="dica-card">
+                <details>
+                    <summary>3. Ligações do "Falso Gerente do Banco"</summary>
+                    <div class="dica-conteudo">
+                        <p><strong>Como o golpe é feito:</strong> Alguém liga dizendo ser do seu banco, avisando que sua conta foi invadida e que você precisa fazer um "Pix de teste" ou digitar sua senha no teclado do telefone.</p>
+                        
+                        <p><strong>Lembre-se sempre:</strong></p>
+                        <ul>
+                            <li>O banco <strong>NUNCA</strong> liga pedindo sua senha bancária.</li>
+                            <li>O banco <strong>NUNCA</strong> manda um motoboy ou funcionário buscar seu cartão na sua casa.</li>
+                            <li>O banco <strong>NUNCA</strong> pede para você fazer Pix para cancelar uma transação.</li>
+                        </ul>
+
+                        <div class="regra-ouro">
+                            📌 <strong>O que fazer:</strong> Desligue o telefone. Espere 5 minutos e ligue para o número oficial impresso atrás do seu cartão.
+                        </div>
+                    </div>
+                </details>
+            </article>
+
+            <!-- DICA 4: COMPRAS E SMS -->
+            <article class="dica-card">
+                <details>
+                    <summary>4. Mensagens de Texto (SMS) e Compras em Promoção</summary>
+                    <div class="dica-conteudo">
+                        <p>Mensagens dizendo <em>"Sua encomenda está presa"</em> ou <em>"Você ganhou R$ 5.000, clique aqui"</em> quase sempre são falsas.</p>
+                        
+                        <ul>
+                            <li><strong>Não clique em links estranhos</strong> enviados por pessoas desconhecidas.</li>
+                            <li>Desconfie de preços ridiculamente baixos (exemplo: uma geladeira de R$ 4.000 sendo vendida por R$ 300).</li>
+                        </ul>
+                    </div>
+                </details>
+            </article>
+        </section>
+
+        <!-- 3. SEÇÃO: COMO IDENTIFICAR GOLPES NO DIA A DIA -->
+        <section id="identificar-golpes" class="secao" aria-labelledby="titulo-identificar">
+            <h2 id="titulo-identificar" class="titulo-secao">🔍 Como Identificar Golpes no Dia a Dia</h2>
+            <p>Compare as atitudes abaixo para aprender a reconhecer mensagens seguras e mensagens suspeitas:</p>
+
+            <div class="exemplo-golpe-grid">
+                <!-- SINAL DE PERIGO -->
+                <div class="card-sinal perigo">
+                    <div class="sinal-titulo perigo">
+                        <span>❌</span> SINAIS DE GOLPE (Perigo)
+                    </div>
+                    <p>A mensagem ou ligação tem características como:</p>
+                    <ul>
+                        <li>Senso de <strong>URGÊNCIA</strong> ("Faça agora ou perderá sua conta!").</li>
+                        <li>Pedido de <strong>SEGREDO</strong> ("Não conte para ninguém").</li>
+                        <li>Links estranhos cheios de letras e números aleatórios.</li>
+                    </ul>
+                    <div class="balao-mensagem">
+                        "Oi vó, mudei de número! Tive um problema no carro e preciso de R$ 450 no Pix agora para o guincho. Não liga pra minha mãe não!"
+                    </div>
+                </div>
+
+                <!-- SINAL SEGURO -->
+                <div class="card-sinal seguro">
+                    <div class="sinal-titulo seguro">
+                        <span>✅</span> ATITUDE SEGURA (Protegido)
+                    </div>
+                    <p>Como agir de forma segura:</p>
+                    <ul>
+                        <li>Respirar fundo e não agir por impulso.</li>
+                        <li>Verificar a informação ligando diretamente para o parente ou empresa.</li>
+                        <li>Pedir ajuda para uma pessoa de confiança perto de você.</li>
+                    </ul>
+                    <div class="balao-mensagem">
+                        "Olá! Vou desligar a ligação e ligar no número oficial que está no meu cartão bancário para confirmar se isso é verdade."
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SEÇÃO: DIREITOS E GARANTIAS NO AMBIENTE DIGITAL -->
+        <section id="direitos" class="secao" aria-labelledby="titulo-direitos">
+            <h2 id="titulo-direitos" class="titulo-secao">⚖️ Seus Direitos na Internet e Leis de Proteção</h2>
+            <p style="margin-bottom: 1.5rem;">A lei brasileira protege os idosos no ambiente digital. Conheça suas principais garantias:</p>
+
+            <ul class="direitos-list">
+                <li class="direito-item">
+                    <span class="direito-icone" aria-hidden="true">📜</span>
+                    <div class="direito-texto">
+                        <h3>Estatuto da Pessoa Idosa (Lei 10.741)</h3>
+                        <p>Garante a inclusão digital dos idosos e proíbe qualquer tipo de discriminação, engano ou exploração financeira no comércio eletrônico ou serviços virtuais.</p>
+                    </div>
+                </li>
+
+                <li class="direito-item">
+                    <span class="direito-icone" aria-hidden="true">🔒</span>
+                    <div class="direito-texto">
+                        <h3>Lei Geral de Proteção de Dados (LGPD)</h3>
+                        <p>Nenhuma empresa ou banco pode vender ou compartilhar seu CPF, telefone e endereço sem a sua autorização expressa. Seus dados pertencem a você!</p>
+                    </div>
+                </li>
+
+                <li class="direito-item">
+                    <span class="direito-icone" aria-hidden="true">🛒</span>
+                    <div class="direito-texto">
+                        <h3>Código de Defesa do Consumidor (Direito de Arrependimento)</h3>
+                        <p>Comprou algo pela internet e se arrependeu ou não era o que esperava? Você tem até <strong>7 dias</strong> após o recebimento para devolver o produto e receber 100% do seu dinheiro de volta.</p>
+                    </div>
+                </li>
+
+                <li class="direito-item">
+                    <span class="direito-icone" aria-hidden="true">🏦</span>
+                    <div class="direito-texto">
+                        <h3>Responsabilidade dos Bancos em Golpes</h3>
+                        <p>O Banco Central determina que os bancos devem ter sistemas de segurança para evitar movimentações fora do seu perfil. Em caso de fraudes, o banco deve analisar e ressarcir valores quando comprovada a falha de segurança.</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- 5. CHECKLIST DE SEGURANÇA -->
+        <section id="checklist" class="secao" aria-labelledby="titulo-checklist">
+            <h2 id="titulo-checklist" class="titulo-secao">✅ Checklist: Você está Protegido?</h2>
+            <p style="margin-bottom: 1rem;">Marque as caixas abaixo para testar sua segurança no celular:</p>
+
+            <form>
+                <label class="checklist-item">
+                    <input type="checkbox">
+                    <span>Meu celular exige senha ou biometria (digital) para ser desbloqueado.</span>
+                </label>
+
+                <label class="checklist-item">
+                    <input type="checkbox">
+                    <span>Ativei a "Verificação em Duas Etapas" no meu WhatsApp.</span>
+                </label>
+
+                <label class="checklist-item">
+                    <input type="checkbox">
+                    <span>Eu nunca anoto senhas atrás do meu cartão de crédito ou no celular.</span>
+                </label>
+
+                <label class="checklist-item">
+                    <input type="checkbox">
+                    <span>Tenho o telefone de 2 familiares anotados no papel em casa para emergências.</span>
+                </label>
+
+                <label class="checklist-item">
+                    <input type="checkbox">
+                    <span>Se receber um pedido de Pix urgente no WhatsApp, sei que devo ligar para confirmar.</span>
+                </label>
+            </form>
+        </section>
+
+        <!-- 6. GLOSSÁRIO SIMPLIFICADO -->
+        <section id="glossario" class="secao" aria-labelledby="titulo-glossario">
+            <h2 id="titulo-glossario" class="titulo-secao">📖 Glossário: Termos da Internet</h2>
+            <p style="margin-bottom: 1.5rem;">Palavras do mundo digital explicadas de forma simples:</p>
+
+            <div class="glossario-grid">
+                <div class="glossario-card">
+                    <div class="glossario-termo">Pix</div>
+                    <p>Forma de enviar e receber dinheiro direto do celular em poucos segundos. Use apenas com pessoas conhecidas.</p>
+                </div>
+
+                <div class="glossario-card">
+                    <div class="glossario-termo">Link</div>
+                    <p>Endereço de um site na internet. Geralmente é um texto azul sublinhado que abre uma página ao ser clicado.</p>
+                </div>
+
+                <div class="glossario-card">
+                    <div class="glossario-termo">Phishing ("Pescaria")</div>
+                    <p>Golpe onde criminosos usam mensagens falsas para "pescar" suas senhas ou dados bancários.</p>
+                </div>
+
+                <div class="glossario-card">
+                    <div class="glossario-termo">Nuvem</div>
+                    <p>Local seguro na internet onde suas fotos e contatos ficam salvos para você não perder se o celular quebrar.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. SEÇÃO DE AJUDA E CANAIS DE EMERGÊNCIA -->
+        <section id="emergencia" class="secao" style="border: 3px solid var(--cor-alerta-borda);" aria-labelledby="titulo-ajuda">
+            <h2 id="titulo-ajuda" class="titulo-secao" style="color: var(--cor-alerta-texto);">🚨 Canais de Ajuda e Denúncia</h2>
+            <p>Se você suspeita de fraude ou precisa fazer uma denúncia, utilize os números oficiais abaixo:</p>
+
+            <div class="contatos-grid">
+                <a href="tel:190" class="botao-ligar policia">
+                    <span>📞</span> Ligue 190 (Polícia Militar)
+                </a>
+                <a href="tel:151" class="botao-ligar procon">
+                    <span>🛡️</span> Ligue 151 (PROCON - Defesa do Consumidor)
+                </a>
+                <a href="tel:181" class="botao-ligar">
+                    <span>📢</span> Ligue 181 (Disque Denúncia)
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+        <p><strong>Guia de Segurança Digital para a Melhor Idade</strong></p>
+        <p>Desenvolvido para garantir inclusão, autonomia, respeito e segurança digital.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.95rem;">💡 Dica: Compartilhe este guia com seus amigos e familiares no WhatsApp!</p>
+    </footer>
+
+</body>
+</html>
